@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio Nova — Agence d'architecture</title>
+<meta name="description" content="Studio Nova, agence d'architecture et de design d'espace. Logement, tertiaire, équipements publics. Bordeaux." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --paper:#EFEDE7;
+  --paper2:#E4E1D8;
+  --black:#0C0C0C;
+  --ink:#1A1A1A;
+  --muted:#6A6A63;
+  --line:#0C0C0C;
+  --accent:#E8442B;
+  --sans:'Archivo',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1300px;margin:0 auto;padding:0 32px;}
+::selection{background:var(--black);color:var(--paper);}
+.mono{font-family:var(--mono);}
+
+/* DEMO */
+.demo-banner{background:var(--black);color:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;text-align:center;padding:10px 16px;position:relative;z-index:300;}
+.demo-banner b{color:var(--accent);}
+.demo-banner a{text-decoration:underline;text-underline-offset:3px;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:2px solid var(--black);}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:80px;}
+.logo{display:inline-flex;align-items:center;gap:11px;font-weight:900;font-size:24px;letter-spacing:-1px;text-transform:uppercase;}
+.logo .lmark{width:30px;height:30px;flex-shrink:0;}
+.logo b{color:var(--accent);}
+.nav-links{display:flex;gap:6px;}
+.nav-links a{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:9px 14px;border:1px solid transparent;transition:.2s;}
+.nav-links a:hover{border-color:var(--black);}
+.nav-links a.cta{background:var(--black);color:var(--paper);}
+.nav-links a.cta:hover{background:var(--accent);}
+
+/* HERO */
+header.hero{border-bottom:2px solid var(--black);padding:80px 0 0;}
+.hero-num{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--black);padding-bottom:14px;margin-bottom:50px;}
+.hero-title{font-weight:900;font-size:clamp(56px,14vw,200px);line-height:.82;letter-spacing:-5px;text-transform:uppercase;}
+.hero-title .o{-webkit-text-stroke:2px var(--black);color:transparent;}
+.hero-meta{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;padding:46px 0 64px;align-items:end;}
+.hero-meta p{font-size:22px;max-width:620px;font-weight:500;}
+.hero-meta .tags{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right;}
+.hero-meta .tags span{display:block;padding:3px 0;}
+.hero-strip{height:46vh;min-height:340px;border-top:2px solid var(--black);background:repeating-linear-gradient(90deg,var(--black) 0 1px,transparent 1px 25%);position:relative;overflow:hidden;}
+.hero-strip .block{position:absolute;inset:0;background:linear-gradient(120deg,#2a2a2a,#0c0c0c 70%);}
+.hero-strip .block::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(232,68,43,.25),transparent 50%);}
+.hero-strip .arch{position:absolute;inset:0;width:100%;height:100%;z-index:1;}
+.hero-strip .cap{position:absolute;bottom:24px;left:32px;font-family:var(--mono);font-size:13px;color:var(--paper);z-index:2;}
+
+/* SECTION */
+section{padding:100px 0;border-bottom:2px solid var(--black);}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:baseline;margin-bottom:60px;}
+.sec-head .idx{font-family:var(--mono);font-size:14px;}
+.sec-head h2{font-weight:900;font-size:clamp(32px,5vw,60px);line-height:.95;letter-spacing:-2px;text-transform:uppercase;}
+
+/* MANIFESTO */
+.manifesto p{font-size:clamp(24px,3.4vw,42px);font-weight:500;line-height:1.25;letter-spacing:-1px;max-width:1050px;}
+.manifesto p b{color:var(--accent);}
+.manifesto .meta{display:flex;gap:60px;margin-top:60px;flex-wrap:wrap;}
+.manifesto .meta div{border-top:1px solid var(--black);padding-top:14px;}
+.manifesto .meta .mono{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.manifesto .meta .big{font-weight:900;font-size:40px;letter-spacing:-1px;}
+
+/* PROJECTS */
+.proj{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--black);}
+.proj-item{border-bottom:2px solid var(--black);border-right:2px solid var(--black);padding:0;cursor:pointer;transition:background .25s;}
+.proj-item:nth-child(2n){border-right:none;}
+.proj-item:hover{background:var(--paper2);}
+.proj-vis{height:300px;margin:24px;position:relative;overflow:hidden;}
+.pv1{background:linear-gradient(135deg,#1a1a1a,#3a3a3a);}
+.pv2{background:linear-gradient(135deg,#0c0c0c,#555);}
+.pv3{background:linear-gradient(160deg,#2a2a2a,#0c0c0c);}
+.pv4{background:linear-gradient(135deg,#3a3a3a,#111);}
+.proj-vis::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(255,255,255,.04) 14px 15px);}
+.proj-vis svg.draw{position:absolute;inset:0;width:100%;height:100%;z-index:1;}
+.proj-vis .acc{position:absolute;bottom:0;left:0;height:6px;width:0;background:var(--accent);transition:width .4s;z-index:2;}
+.proj-item:hover .proj-vis .acc{width:100%;}
+.proj-info{display:flex;justify-content:space-between;align-items:flex-start;padding:0 24px 30px;gap:20px;}
+.proj-info h3{font-weight:800;font-size:26px;letter-spacing:-1px;text-transform:uppercase;}
+.proj-info .meta{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;line-height:1.7;}
+.proj-info .year{font-family:var(--mono);font-size:13px;}
+
+/* SERVICES */
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
+.serv{border-left:1px solid var(--black);padding:0 30px;}
+.serv:first-child{border-left:none;padding-left:0;}
+.serv .n{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:18px;}
+.serv h3{font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.5px;margin-bottom:14px;}
+.serv p{font-size:15px;color:var(--muted);}
+
+/* AWARDS */
+.awards{background:var(--black);color:var(--paper);}
+.awards .sec-head h2{color:var(--paper);}
+.awards .sec-head .idx{color:#888;}
+.aw-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:28px;align-items:baseline;padding:22px 0;border-bottom:1px solid #333;font-size:18px;}
+.aw-row .yr{font-family:var(--mono);font-size:14px;color:#888;}
+.aw-row .nm{font-weight:600;}
+.aw-row .pl{font-family:var(--mono);font-size:13px;color:#aaa;text-align:right;}
+.aw-row .pr{font-family:var(--mono);font-size:13px;color:var(--accent);text-align:right;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;}
+.contact-grid .big{font-weight:900;font-size:clamp(36px,6vw,84px);line-height:.95;letter-spacing:-3px;text-transform:uppercase;}
+.contact-grid .big a{border-bottom:4px solid var(--accent);}
+.contact-info div{border-top:1px solid var(--black);padding:16px 0;}
+.contact-info .mono{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.contact-info .v{font-size:18px;font-weight:600;margin-top:4px;}
+
+/* FOOTER */
+footer{padding:40px 0;}
+.foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);}
+
+@media(max-width:880px){
+  .nav-links a:not(.cta){display:none;}
+  .hero-meta,.proj,.serv-grid,.contact-grid{grid-template-columns:1fr;}
+  .hero-meta .tags{text-align:left;}
+  .proj-item{border-right:none !important;}
+  .serv{border-left:none;border-top:1px solid var(--black);padding:24px 0 0;}
+  .serv:first-child{border-top:none;}
+  .sec-head{grid-template-columns:1fr;gap:14px;}
+  .aw-row{grid-template-columns:auto 1fr;gap:8px 16px;}
+  .aw-row .pl,.aw-row .pr{text-align:left;grid-column:2;}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  Site <b>fictif</b> — démonstration conçue par <b>NexaCraft</b> à des fins de présentation &nbsp;/&nbsp; <a href="../index.html">retour au portfolio</a>
+</div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#" class="logo"><svg class="lmark" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" stroke="#0C0C0C" stroke-width="2"/><path d="M8 23V8l14 14V8" stroke="#0C0C0C" stroke-width="2.4"/><rect x="19.5" y="5.5" width="4.5" height="4.5" fill="#E8442B"/></svg>STUDIO<b>·</b>NOVA</a>
+    <div class="nav-links">
+      <a href="#manifesto">Studio</a>
+      <a href="#projects">Projets</a>
+      <a href="#services">Pratique</a>
+      <a href="#awards">Prix</a>
+      <a href="#contact" class="cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-num mono">
+      <span>STUDIO NOVA — ARCHITECTURE</span>
+      <span>BORDEAUX · FR / EST. 2011</span>
+      <span>N°—01</span>
+    </div>
+    <h1 class="hero-title">Construire<br>l'<span class="o">essentiel</span>.</h1>
+    <div class="hero-meta">
+      <p>Agence d'architecture et de design d'espace. Nous dessinons des lieux sobres, durables et habités — du logement à l'équipement public.</p>
+      <div class="tags mono">
+        <span>— Logement collectif</span>
+        <span>— Tertiaire & bureaux</span>
+        <span>— Équipements publics</span>
+        <span>— Réhabilitation</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="block"></div>
+    <svg class="arch" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="rgba(239,237,231,.42)" stroke-width="1.5" fill="none">
+        <rect x="820" y="60" width="250" height="360"/>
+        <path d="M820 110h250M820 160h250M820 210h250M820 260h250M820 310h250M820 360h250"/>
+        <path d="M882 60v360M945 60v360M1008 60v360"/>
+        <rect x="540" y="220" width="280" height="200"/>
+        <path d="M540 270h280M540 320h280M540 370h280M610 220v200M680 220v200M750 220v200"/>
+        <path d="M180 320h360M300 320v100M420 320v100"/>
+      </g>
+      <path d="M0 419h1200" stroke="rgba(239,237,231,.7)" stroke-width="2"/>
+      <rect x="882" y="160" width="63" height="50" fill="#E8442B" opacity=".85"/>
+      <rect x="610" y="270" width="70" height="50" fill="rgba(232,68,43,.45)"/>
+    </svg>
+    <span class="cap">↳ Halle Saint-Michel / réhabilitation / Bordeaux / 2024</span>
+  </div>
+</header>
+
+<section id="manifesto" class="manifesto">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx mono">(01)</span>
+      <h2>Le Studio</h2>
+    </div>
+    <p>Nous croyons qu'une architecture juste se passe d'effets. Elle répond au <b>lieu</b>, à l'<b>usage</b> et au <b>temps</b> — et elle vieillit bien.</p>
+    <div class="meta">
+      <div><div class="mono">Fondée en</div><div class="big">2011</div></div>
+      <div><div class="mono">Projets livrés</div><div class="big">60+</div></div>
+      <div><div class="mono">Équipe</div><div class="big">14</div></div>
+      <div><div class="mono">Surface dessinée</div><div class="big">210k m²</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx mono">(02)</span>
+      <h2>Projets sélectionnés</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="proj">
+      <div class="proj-item">
+        <div class="proj-vis pv1">
+          <svg class="draw" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="rgba(239,237,231,.5)" stroke-width="1.5" fill="none"><path d="M60 260h90v-40h50v-40h50v-40h50v-40h40"/><path d="M60 260V160M110 220h40M160 180h50M210 140h50"/><path d="M30 260h340"/></g><rect x="160" y="182" width="22" height="20" fill="#E8442B" opacity=".8"/></svg>
+          <span class="acc"></span>
+        </div>
+        <div class="proj-info">
+          <h3>Les Terrasses du Lac</h3>
+          <div class="meta">LOGEMENT · 48 LOTS<br>BORDEAUX-LAC</div>
+        </div>
+        <div style="padding:0 24px 24px;" class="year">2023 — Livré</div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-vis pv2">
+          <svg class="draw" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="rgba(239,237,231,.5)" stroke-width="1.5" fill="none"><path d="M50 250V150a40 40 0 0180 0v100M130 250V150a40 40 0 0180 0v100M210 250V150a40 40 0 0180 0v100M290 250V150a40 40 0 0160 0"/><path d="M30 250h350"/></g><rect x="150" y="200" width="26" height="50" fill="#E8442B" opacity=".75"/></svg>
+          <span class="acc"></span>
+        </div>
+        <div class="proj-info">
+          <h3>Halle Saint-Michel</h3>
+          <div class="meta">RÉHABILITATION<br>MARCHÉ COUVERT</div>
+        </div>
+        <div style="padding:0 24px 24px;" class="year">2024 — Livré</div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-vis pv3">
+          <svg class="draw" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="rgba(239,237,231,.5)" stroke-width="1.5" fill="none"><rect x="70" y="90" width="260" height="160"/><path d="M70 120h260M70 150h260M70 180h260M70 210h260"/></g><rect x="70" y="150" width="120" height="30" fill="#E8442B" opacity=".7"/><path d="M40 250h320" stroke="rgba(239,237,231,.7)" stroke-width="2"/></svg>
+          <span class="acc"></span>
+        </div>
+        <div class="proj-info">
+          <h3>Médiathèque Estuaire</h3>
+          <div class="meta">ÉQUIPEMENT PUBLIC<br>BLAYE (33)</div>
+        </div>
+        <div style="padding:0 24px 24px;" class="year">2025 — Chantier</div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-vis pv4">
+          <svg class="draw" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="rgba(239,237,231,.5)" stroke-width="1.5" fill="none"><rect x="120" y="40" width="160" height="210"/><path d="M120 80h160M120 120h160M120 160h160M120 200h160M160 40v210M200 40v210M240 40v210"/></g><rect x="200" y="80" width="40" height="40" fill="#E8442B" opacity=".8"/><path d="M40 250h320" stroke="rgba(239,237,231,.7)" stroke-width="2"/></svg>
+          <span class="acc"></span>
+        </div>
+        <div class="proj-info">
+          <h3>Campus Vertigo</h3>
+          <div class="meta">TERTIAIRE · 9 200 m²<br>MÉRIGNAC</div>
+        </div>
+        <div style="padding:0 24px 24px;" class="year">2026 — Étude</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx mono">(03)</span>
+      <h2>Notre pratique</h2>
+    </div>
+    <div class="serv-grid">
+      <div class="serv">
+        <div class="n mono">/ 01</div>
+        <h3>Conception</h3>
+        <p>De l'esquisse au permis de construire. Concours, faisabilité, dialogue avec la maîtrise d'ouvrage.</p>
+      </div>
+      <div class="serv">
+        <div class="n mono">/ 02</div>
+        <h3>Maîtrise d'œuvre</h3>
+        <p>Suivi complet de chantier, coordination des entreprises, contrôle des coûts et des délais.</p>
+      </div>
+      <div class="serv">
+        <div class="n mono">/ 03</div>
+        <h3>Design d'espace</h3>
+        <p>Intérieurs, scénographie et mobilier sur mesure. Une cohérence du bâtiment jusqu'au détail.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="awards" class="awards">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx mono">(04)</span>
+      <h2>Reconnaissance</h2>
+    </div>
+    <div class="aw-row"><span class="yr mono">2025</span><span class="nm">Prix régional d'architecture Nouvelle-Aquitaine</span><span class="pl">Catégorie réhabilitation</span><span class="pr">★ Lauréat</span></div>
+    <div class="aw-row"><span class="yr mono">2024</span><span class="nm">Équerre d'Argent</span><span class="pl">Logement collectif</span><span class="pr">Nominé</span></div>
+    <div class="aw-row"><span class="yr mono">2023</span><span class="nm">Trophée Bois & Construction durable</span><span class="pl">Médiathèque Estuaire</span><span class="pr">★ Lauréat</span></div>
+    <div class="aw-row"><span class="yr mono">2022</span><span class="nm">Prix de la première œuvre</span><span class="pl">Mention spéciale du jury</span><span class="pr">Mention</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx mono">(05)</span>
+      <h2>Travaillons ensemble</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="big">Parlons de<br>votre <a href="mailto:hello@studio-nova.fr">projet</a> →</div>
+      <div class="contact-info">
+        <div><div class="mono">Atelier</div><div class="v">27 quai de Paludate, 33800 Bordeaux</div></div>
+        <div><div class="mono">Email</div><div class="v">hello@studio-nova.fr</div></div>
+        <div><div class="mono">Téléphone</div><div class="v">05 56 00 00 00</div></div>
+        <div><div class="mono">Réseaux</div><div class="v">Instagram — LinkedIn — Behance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 Studio Nova — Site fictif de démonstration</span>
+    <span>Architecture & Design d'espace</span>
+    <span>Réalisation NexaCraft</span>
+  </div>
+</footer>
+
+</body>
+</html>
